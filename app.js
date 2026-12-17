@@ -6,7 +6,7 @@ const mongoose = require('mongoose');
 
 const app = express();
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(cors({ origin: (process.env.CORS_ORIGIN || 'http://localhost:8000').split(',').map((s) => s.trim()) }));
+app.use(cors({ origin: (process.env.CORS_ORIGIN || 'https://mycarbon.onrender.com').split(',').map((s) => s.trim()) }));
 app.use(express.json({ limit: '50kb' }));
 
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 50, standardHeaders: true, legacyHeaders: false });
