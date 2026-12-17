@@ -1,7 +1,7 @@
 // Shared by carbon.html and learn.html: API helper, login/register card, sidebar user chip.
 (function () {
   'use strict';
-  var API = 'https://mycarbon.onrender.com';
+  var API = 'https://mycarbon.onrender.com/api';
   var PT = window.PT = { me: null, offline: false };
   var st = document.createElement('style');
   st.textContent = '[hidden]{display:none!important}.sidebar .user a{margin-left:6px;text-decoration:underline;cursor:pointer}';
