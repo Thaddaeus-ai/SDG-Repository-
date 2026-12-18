@@ -11,8 +11,8 @@
     .stat b { display: block; font-size: 2.25rem; font-weight: 800; line-height: 1.1; margin: 6px 0; }
     .stat--a { background: #f2b84b; color: var(--ink); } .stat--b { background: var(--river); color: #fff; } .stat--c { background: #2f6b45; color: #fff; }
     .bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 12px; }
-    .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; font-size: 0.75rem; }
-    .bar i { display: block; width: 100%; background: var(--river); border-radius: 6px 6px 0 0; min-height: 2px; }
+    .mbar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; font-size: 0.75rem; }
+    .mbar i { display: block; width: 100%; background: var(--river); border-radius: 6px 6px 0 0; min-height: 2px; }
     .log { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 14px 16px; border: var(--border); border-radius: 14px; background: var(--paper); margin-bottom: 12px; }
     .log p { margin: 0; } .log .kg { font-weight: 800; font-size: 1.125rem; }
     .mini { font: 700 0.8125rem var(--font-body); padding: 6px 12px; border: var(--border); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; margin-left: 6px; }
@@ -131,7 +131,7 @@
     var months = (s.byMonth || []).slice(-6), max = Math.max.apply(null, months.map(function (m) { return m.kg; }).concat([1]));
     if (!months.length) bars.appendChild(el('div', 'empty', 'Add your first log to see your monthly totals.'));
     months.forEach(function (m) {
-      var p = m.month.split('-'), b = el('div', 'bar');
+      var p = m.month.split('-'), b = el('div', 'mbar');
       b.appendChild(el('span', '', Math.round(m.kg * 10) / 10));
       var i = el('i'); i.style.height = Math.max(2, (m.kg / max) * 100 * 0.7) + '%'; b.appendChild(i);
       b.appendChild(el('span', 'muted', new Date(p[0], p[1] - 1).toLocaleString('en', { month: 'short' })));
